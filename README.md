@@ -2,7 +2,7 @@
 
 My personal portfolio site: software engineering, Salesforce development, projects, experience and certifications.
 
-**Live site:** https://pavansrivatsa-portfolio.vercel.app
+**Live site:** https://pavansrivatsa-meka.vercel.app
 
 ## Built with
 
