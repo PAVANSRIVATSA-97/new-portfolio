@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #050505;           /* near-black page background */
+  --surface: #111215;      /* cards, nav pill */
+  --surface-2: #17191e;    /* hover / raised */
+  --line: #1d2026;         /* faint grid lines / borders */
+  --fg: #efece6;           /* off-white headings */
+  --body: #c9c6bf;         /* body copy */
+  --muted: #8f8c86;        /* secondary text */
+  --navy: #1f3a68;         /* brand navy — fills, buttons */
+  --accent: #8ea9db;       /* readable navy tint for text on dark */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-navy: var(--navy);
+  --color-accent: var(--accent);
+
+  /* "font-serif" is the display face used for headings (now a modern sans). */
+  --font-serif: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  .font-serif {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  /* Emphasised words in headings: accent colour, not italics */
+  h1 em,
+  h2 em,
+  h3 em {
+    font-style: normal;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
+
+body {
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--fg);
+}
+
+/* Small spaced-out uppercase labels */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Skills logo strip ---------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee[data-reverse] .marquee-track {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+/* No sliding when motion is off: the strip becomes a normal sideways scroller */
+html[data-motion="off"] .marquee { overflow-x: auto; }
+html[data-motion="off"] .marquee-track { animation: none; }
+html[data-motion="off"] .marquee-dup { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none !important; }
+  .marquee-dup { display: none; }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Turn smooth scrolling and transitions off for reduced-motion users,
+   and when the site's own motion toggle is off */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html[data-motion="off"] { scroll-behavior: auto; }
